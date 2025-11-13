@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>6과 Flashcards</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+      cursor: pointer;
+      transition: transform 0.25s;
+    }
+    .card:hover {
+      transform: scale(1.05);
+    }
+    .korean {
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    .meaning {
+      display: none;
+      font-size: 18px;
+      color: #444;
+    }
+    .meaning.show {
+      display: block;
+    }
+    .audio-buttons {
+      margin-bottom: 10px;
+    }
+    .audio-buttons button {
+      margin: 0 4px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      background: #fafafa;
+      cursor: pointer;
+    }
+    .audio-buttons button:hover {
+      background: #eee;
+    }
+  </style>
+</head>
+<body>
+  <h1>📚 6과 – Flashcards</h1>
+  <div class="cards">
+    <div class="card" onclick="flip(this)">
+      <div class="korean">아주</div>
+      <div class="audio-buttons">
+        <button type="button" onclick="event.stopPropagation(); playKorean(this);">▶ KR</button>
+        <button type="button" onclick="event.stopPropagation(); playUzbek(this);">▶ UZ</button>
+      </div>
+      <div class="meaning">ajju – juda</div>
+    </div>
+
+    <div class="card" onclick="flip(this)">
+      <div class="korean">리모컨</div>
+      <div class="audio-buttons">
+        <button type="button" onclick="event.stopPropagation(); playKorean(this);">▶ KR</button>
+        <button type="button" onclick="event.stopPropagation(); playUzbek(this);">▶ UZ</button>
+      </div>
+      <div class="meaning">rimokon – pult</div>
+    </div>
+
+    <div class="card" onclick="flip(this)">
+      <div class="korean">깨끗하다</div>
+      <div class="audio-buttons">
+        <button type="button" onclick="event.stopPropagation(); playKorean(this);">▶ KR</button>
+        <button type="button" onclick="event.stopPropagation(); playUzbek(this);">▶ UZ</button>
+      </div>
+      <div class="meaning">kkekkethada – toza</div>
+    </div>
+
+    <div class="card" onclick="flip(this)">
+      <div class="korean">많다</div>
+      <div class="audio-buttons">
+        <button type="button" onclick="event.stopPropagation(); playKorean(this);">▶ KR</button>
+        <button type="button" onclick="event.stopPropagation(); playUzbek(this);">▶ UZ</button>
+      </div>
+      <div class="meaning">manta – ko'p</div>
+    </div>
+
+    <div class="card" onclick="flip(this)">
+      <div class="korean">권</div>
+      <div class="audio-buttons">
+        <button type="button" onclick="event.stopPropagation(); playKorean(this);">▶ KR</button>
+        <button type="button" onclick="event.stopPropagation(); playUzbek(this);">▶ UZ</button>
+      </div>
+      <div class="meaning">gwon – kitoblarga -ta</div>
+    </div>
+
+    <div class="card" onclick="flip(this)">
+      <div class="korean">전화하다</div>
+      <div class="audio-buttons">
+        <button type="button" onclick="event.stopPropagation(); playKorean(this);">▶ KR</button>
+        <button type="button" onclick="event.stopPropagation(); playUzbek(this);">▶ UZ</button>
+      </div>
+      <div class="meaning">chonhwahada – telefon qilmoq</div>
+    </div>
+
+    <div class="card" onclick="flip(this)">
+      <div class="korean">비싸다</div>
+      <div class="audio-buttons">
+        <button type="button" onclick="event.stopPropagation(); playKorean(this);">▶ KR</button>
+        <button type="button" onclick="event.stopPropagation(); playUzbek(this);">▶ UZ</button>
+      </div>
+      <div class="meaning">bissada – qimmat</div>
+    </div>
+
+    <div class="card" onclick="flip(this)">
+      <div class="korean">깎아 주다</div>
+      <div class="audio-buttons">
+        <button type="button" onclick="event.stopPropagation(); playKorean(this);">▶ KR</button>
+        <button type="button" onclick="event.stopPropagation(); playUzbek(this);">▶ UZ</button>
+      </div>
+      <div class="meaning">kkakka juda – arzon qilmoq</div>
+    </div>
+
+    <div class="card" onclick="flip(this)">
+      <div class="korean">백김치</div>
+      <div class="audio-buttons">
+        <button type="button" onclick="event.stopPropagation(); playKorean(this);">▶ KR</button>
+        <button type="button" onclick="event.stopPropagation(); playUzbek(this);">▶ UZ</button>
+      </div>
+      <div class="meaning">bekkimchi – oq kimchi</div>
+    </div>
+
+    <div class="card" onclick="flip(this)">
+      <div class="korean">깍두기</div>
+      <div class="audio-buttons">
+        <button type="button" onclick="event.stopPropagation(); playKorean(this);">▶ KR</button>
+        <button type="button" onclick="event.stopPropagation(); playUzbek(this);">▶ UZ</button>
+      </div>
+      <div class="meaning">kkakdugi – rediskali kimchi</div>
+    </div>
+
+    <div class="card" onclick="flip(this)">
+      <div class="korean">오이김치</div>
+      <div class="audio-buttons">
+        <button type="button" onclick="event.stopPropagation(); playKorean(this);">▶ KR</button>
+        <button type="button" onclick="event.stopPropagation(); playUzbek(this);">▶ UZ</button>
+      </div>
+      <div class="meaning">oi gimchi – bodring kimchi</div>
+    </div>
+
+    <div class="card" onclick="flip(this)">
+      <div class="korean">물김치</div>
+      <div class="audio-buttons">
+        <button type="button" onclick="event.stopPropagation(); playKorean(this);">▶ KR</button>
+        <button type="button" onclick="event.stopPropagation(); playUzbek(this);">▶ UZ</button>
+      </div>
+      <div class="meaning">mul gimchi – suvli kimchi</div>
+    </div>
+
+    <div class="card" onclick="flip(this)">
+      <div class="korean">이런</div>
+      <div class="audio-buttons">
+        <button type="button" onclick="event.stopPropagation(); playKorean(this);">▶ KR</button>
+        <button type="button" onclick="event.stopPropagation(); playUzbek(this);">▶ UZ</button>
+      </div>
+      <div class="meaning">iron – bunday</div>
+    </div>
+
+    <div class="card" onclick="flip(this)">
+      <div class="korean">김치볶음밥</div>
+      <div class="audio-buttons">
+        <button type="button" onclick="event.stopPropagation(); playKorean(this);">▶ KR</button>
+        <button type="button" onclick="event.stopPropagation(); playUzbek(this);">▶ UZ</button>
+      </div>
+      <div class="meaning">gimchi bokkeumbap – qovurilgan guruch</div>
+    </div>
+
+    <div class="card" onclick="flip(this)">
+      <div class="korean">김치전</div>
+      <div class="audio-buttons">
+        <button type="button" onclick="event.stopPropagation(); playKorean(this);">▶ KR</button>
+        <button type="button" onclick="event.stopPropagation(); playUzbek(this);">▶ UZ</button>
+      </div>
+      <div class="meaning">gimchi jon – kimchi quymoq</div>
+    </div>
+
+    <div class="card" onclick="flip(this)">
+      <div class="korean">얼마</div>
+      <div class="audio-buttons">
+        <button type="button" onclick="event.stopPropagation(); playKorean(this);">▶ KR</button>
+        <button type="button" onclick="event.stopPropagation(); playUzbek(this);">▶ UZ</button>
+      </div>
+      <div class="meaning">olma – qancha?</div>
+    </div>
+
+    <div class="card" onclick="flip(this)">
+      <div class="korean">십 원</div>
+      <div class="audio-buttons">
+        <button type="button" onclick="event.stopPropagation(); playKorean(this);">▶ KR</button>
+        <button type="button" onclick="event.stopPropagation(); playUzbek(this);">▶ UZ</button>
+      </div>
+      <div class="meaning">sib won – 10 von</div>
+    </div>
+
+    <div class="card" onclick="flip(this)">
+      <div class="korean">오십 원</div>
+      <div class="audio-buttons">
+        <button type="button" onclick="event.stopPropagation(); playKorean(this);">▶ KR</button>
+        <button type="button" onclick="event.stopPropagation(); playUzbek(this);">▶ UZ</button>
+      </div>
+      <div class="meaning">osib won – 50 von</div>
+    </div>
+
+    <div class="card" onclick="flip(this)">
+      <div class="korean">백 원</div>
+      <div class="audio-buttons">
+        <button type="button" onclick="event.stopPropagation(); playKorean(this);">▶ KR</button>
+        <button type="button" onclick="event.stopPropagation(); playUzbek(this);">▶ UZ</button>
+      </div>
+      <div class="meaning">bek won – 100 von</div>
+    </div>
+
+    <div class="card" onclick="flip(this)">
+      <div class="korean">오백 원</div>
+      <div class="audio-buttons">
+        <button type="button" onclick="event.stopPropagation(); playKorean(this);">▶ KR</button>
+        <button type="button" onclick="event.stopPropagation(); playUzbek(this);">▶ UZ</button>
+      </div>
+      <div class="meaning">obek won – 500 von</div>
+    </div>
+
+    <div class="card" onclick="flip(this)">
+      <div class="korean">천 원</div>
+      <div class="audio-buttons">
+        <button type="button" onclick="event.stopPropagation(); playKorean(this);">▶ KR</button>
+        <button type="button" onclick="event.stopPropagation(); playUzbek(this);">▶ UZ</button>
+      </div>
+      <div class="meaning">chon won – 1000 von</div>
+    </div>
+
+    <div class="card" onclick="flip(this)">
+      <div class="korean">오천 원</div>
+      <div class="audio-buttons">
+        <button type="button" onclick="event.stopPropagation(); playKorean(this);">▶ KR</button>
+        <button type="button" onclick="event.stopPropagation(); playUzbek(this);">▶ UZ</button>
+      </div>
+      <div class="meaning">ochon won – 5000 von</div>
+    </div>
+
+    <div class="card" onclick="flip(this)">
+      <div class="korean">만 원</div>
+      <div class="audio-buttons">
+        <button type="button" onclick="event.stopPropagation(); playKorean(this);">▶ KR</button>
+        <button type="button" onclick="event.stopPropagation(); playUzbek(this);">▶ UZ</button>
+      </div>
+      <div class="meaning">man won – 10 000 von</div>
+    </div>
+
+    <div class="card" onclick="flip(this)">
+      <div class="korean">오만 원</div>
+      <div class="audio-buttons">
+        <button type="button" onclick="event.stopPropagation(); playKorean(this);">▶ KR</button>
+        <button type="button" onclick="event.stopPropagation(); playUzbek(this);">▶ UZ</button>
+      </div>
+      <div class="meaning">oman won – 50 000 von</div>
+    </div>
+
+    <div class="card" onclick="flip(this)">
+      <div class="korean">물건</div>
+      <div class="audio-buttons">
+        <button type="button" onclick="event.stopPropagation(); playKorean(this);">▶ KR</button>
+        <button type="button" onclick="event.stopPropagation(); playUzbek(this);">▶ UZ</button>
+      </div>
+      <div class="meaning">mulgon – narsa</div>
+    </div>
+  </div>
+
+  <script>
+    function flip(card) {
+      const meaning = card.querySelector('.meaning');
+      if (!meaning) return;
+      meaning.classList.toggle('show');
+    }
+
+    function playKorean(btn) {
+      const card = btn.closest('.card');
+      if (!card) return;
+      const textEl = card.querySelector('.korean');
+      if (!textEl) return;
+      const utterance = new SpeechSynthesisUtterance(textEl.innerText);
+      utterance.lang = 'ko-KR';
+      speechSynthesis.speak(utterance);
+    }
+
+    function playUzbek(btn) {
+      const card = btn.closest('.card');
+      if (!card) return;
+      const meaning = card.querySelector('.meaning');
+      if (!meaning) return;
+
+      const utterance = new SpeechSynthesisUtterance(meaning.innerText);
+
+      const voices = speechSynthesis.getVoices();
+      const uzVoice = voices.find(v => v.lang.toLowerCase().startsWith('uz'));
+      if (uzVoice) {
+        utterance.voice = uzVoice;
+      } else {
+        const fallback = voices.find(v => v.lang.toLowerCase().startsWith('en')) || voices[0];
+        utterance.voice = fallback;
+      }
+
+      utterance.lang = 'uz-UZ';
+      speechSynthesis.speak(utterance);
+    }
+  </script>
+</body>
+</html>
